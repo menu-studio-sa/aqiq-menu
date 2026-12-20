@@ -1,1 +1,119 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عقيق AQIQ | القائمة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe0;--card:#fffdf8;--ink:#0f3a49;--mute:#6f8389;--gold:#124556;--cu:#b5651d;--line:#e5dccb;--bar:#124556;--barink:#f6efe0;--hd:#124556;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding-bottom:110px;max-width:640px;margin:0 auto}
+header{text-align:center;padding:46px 24px 32px;background:var(--hd);color:var(--barink);border-radius:0 0 50% 50%/0 0 36px 36px}
+.logo{font-family:'Aref Ruqaa',serif;font-size:58px;font-weight:700;color:inherit;line-height:1.3}
+.sub{color:#e0a45c;font-size:13px;letter-spacing:6px;margin-top:2px}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0 0;color:var(--barink)}
+.orn:before,.orn:after{content:"";height:1px;width:60px;background:rgba(246,239,224,.4)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line)}
+nav button{flex:none;background:none;border:1px solid var(--line);color:var(--mute);font:500 14px 'IBM Plex Sans Arabic',sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+main{padding:8px 16px}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.item h3{font-family:inherit;font-size:18px;font-weight:600}
+.item p{color:var(--mute);font-size:13px;margin-top:4px;line-height:1.6;font-weight:300}
+.price{color:var(--cu);font-size:15px;margin-top:8px;font-weight:500}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:20px;line-height:1;cursor:pointer}
+.ctl button.add{background:var(--gold);color:var(--bg)}
+.ctl span{min-width:16px;text-align:center}
+#bar{position:fixed;inset:auto 0 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none;z-index:9}
+#bar .in{max-width:640px;margin:0 auto;background:var(--bar);color:var(--barink);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:500}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;align-items:flex-end}
+#sheet.open{display:flex}
+.pan{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:80%;overflow:auto}
+.pan h2{font-family:inherit;color:var(--gold);font-size:22px;font-weight:600;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin:16px 0;color:var(--gold);font-weight:500}
+.go,.cl{width:100%;padding:14px;border-radius:12px;font:500 16px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;border:1px solid var(--gold)}
+.go{background:var(--gold);color:var(--bg)}
+.cl{background:none;color:var(--mute);margin-top:8px;border-color:var(--line)}
+.ok{text-align:center;padding:24px 0;font-family:'Aref Ruqaa',serif;font-size:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">عقيق</div>
+  <div class="sub">A Q I Q</div>
+  <div class="orn" style="font-family:'Aref Ruqaa',serif;font-size:19px">على العقيق اجتمعنا</div>
+</header>
+<nav id="nav"></nav>
+<main id="list"></main>
+<div id="bar"><div class="in" id="barin"></div></div>
+<div id="sheet"><div class="pan" id="pan"></div></div>
+<script>
+var CATS=[
+{n:"القهوة",i:[
+["إسبريسو وتمر محشي","إسبريسو مع تمر محشي بالمكسرات، ثنائي متقن",24],
+["إسبريسو","شوت مركّز من حبوب مختصة محمصة بعناية",14],
+["فلات وايت","إسبريسو مزدوج مع حليب مخملي ناعم",22],
+["كابتشينو","رغوة كثيفة وحليب مبخّر على إسبريسو غني",20],
+["لاتيه الزعفران","حليب مبخّر بخيوط الزعفران والعسل",26],
+["V60 مقطّرة","قهوة مختصة مقطّرة يدوياً، اسأل عن حبة اليوم",28]]},
+{n:"الماتشا",i:[
+["ماتشا صافي","ماتشا يابانية فاخرة تُقدَّم في إبريق",18],
+["ماتشا بالفراولة","ماتشا يابانية مع فراولة طازجة وحليب",26],
+["ماتشا لاتيه","ماتشا يابانية مع حليب ناعم",24]]},
+{n:"الحلويات",i:[
+["كيك الجبن بالكراميل","مكعبات جبن ناعمة مع صلصة الكراميل وفتات البسكويت",28],
+["كرواسون باللوز","معجنات زبدة فرنسية محشوة بكريمة اللوز",19],
+["تارت الفستق","قاعدة زبدة هشة وكريمة فستق حلبي",28],
+["تشيز كيك الورد","كريمة الجبن الناعمة مع ماء الورد",30],
+["أم علي الفاخرة","مكسرات وحليب وقشطة تُخبز عند الطلب",26]]},
+{n:"المثلجات",i:[
+["آيس لاتيه","إسبريسو بارد مع حليب وثلج",22],
+["كولد برو","قهوة منقوعة ١٨ ساعة، ناعمة وقليلة الحموضة",24],
+["ليمون بالنعناع","ليمون طازج ونعناع وثلج مجروش",18]]}
+];
+var cart={},cur=0;
+function $(i){return document.getElementById(i)}
+function key(c,j){return c+"-"+j}
+function nav(){
+  $("nav").innerHTML=CATS.map(function(c,i){return '<button class="'+(i==cur?'on':'')+'" onclick="cur='+i+';draw()">'+c.n+'</button>'}).join("");
+}
+function draw(){
+  nav();
+  $("list").innerHTML=CATS[cur].i.map(function(it,j){
+    var k=key(cur,j),q=cart[k]||0;
+    return '<div class="item"><div><h3>'+it[0]+'</h3><p>'+it[1]+'</p><div class="price">'+it[2]+' ر.س</div></div><div class="ctl">'+
+    (q?'<button onclick="chg(\''+k+'\',-1)">−</button><span>'+q+'</span>':'')+
+    '<button class="add" onclick="chg(\''+k+'\',1)">+</button></div></div>';
+  }).join("");
+  bar();
+}
+function find(k){var p=k.split("-");return CATS[p[0]].i[p[1]]}
+function chg(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];draw();if($("sheet").className=="open")sheet()}
+function totals(){var n=0,t=0;for(var k in cart){n+=cart[k];t+=cart[k]*find(k)[2]}return[n,t]}
+function bar(){
+  var s=totals();
+  $("bar").style.display=s[0]?"block":"none";
+  $("barin").innerHTML='<span>عرض الطلب ('+s[0]+')</span><span>'+s[1]+' ر.س</span>';
+}
+$("barin").onclick=function(){sheet()};
+function sheet(){
+  var s=totals();
+  if(!s[0]){$("sheet").className="";return}
+  var rows=Object.keys(cart).map(function(k){var it=find(k);return '<div class="row"><span>'+it[0]+' × '+cart[k]+'</span><span>'+it[2]*cart[k]+' ر.س</span></div>'}).join("");
+  $("pan").innerHTML='<h2>طلبك</h2>'+rows+'<div class="tot"><span>المجموع</span><span>'+s[1]+' ر.س</span></div><button class="go" onclick="done()">تأكيد الطلب</button><button class="cl" onclick="$(\'sheet\').className=\'\'">متابعة التصفّح</button>';
+  $("sheet").className="open";
+}
+function done(){
+  cart={};
+  $("pan").innerHTML='<div class="ok">✦<br>شكراً لك<br><small style="font-size:15px;color:var(--mute);font-family:IBM Plex Sans Arabic,sans-serif">طلبك قيد التحضير</small></div><button class="cl" onclick="$(\'sheet\').className=\'\';draw()">إغلاق</button>';
+}
+$("sheet").onclick=function(e){if(e.target===this)this.className=""};
+draw();
+</script>
+</body>
+</html>
